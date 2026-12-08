@@ -593,7 +593,8 @@ function docRows(){ /* 커리큘럼 칸: 링크 안 문서도 같이 (읽기 · 
 function frow(f){
   var k=fkind(f.ext),sub=[f.date,fsize(f.size),f.who?f.who+'용':'',f.src==='up'?'링크에서 올림':''].filter(Boolean).join(' · ');
   var ac='';
-  if(f.src==='doc'){ac='<button data-go="'+f.id+'">읽기</button><button class="dl" data-docdl="'+f.id+'">받기</button>';}
+  if(f.src==='doc'){ac='<button data-go="'+f.id+'">읽기</button>'+(OFF?'<a class="dl" href="문서/'+f.id+'.html" download="'+esc(f.title)+'.html">받기</a>':'<button class="dl" data-docdl="'+f.id+'">받기</button>');}
+  else if(OFF){ac=(/^(png|jpe?g|webp|gif|svg|pdf|html?)$/.test(f.ext)?'<button data-view="'+esc(f.path)+'" data-vt="'+esc(f.title)+'" data-fname="'+esc(f.name)+'">보기</button>':'')+'<a class="dl" href="'+esc(f.path)+'" download="'+esc(f.name)+'">받기</a>';}
   else{ac=(/^(png|jpe?g|webp|gif|svg|pdf|html?)$/.test(f.ext)?'<button data-view="'+esc(f.path)+'" data-vt="'+esc(f.title)+'" data-fname="'+esc(f.name)+'">보기</button>':'')+'<button class="dl" data-fdl="'+esc(f.path)+'" data-fname="'+esc(f.name)+'" data-vt="'+esc(f.title)+'">받기</button>'+(f.src==='up'&&AS&&canWrite?'<button class="del" data-fdel="'+esc(f.key)+'">지우기</button>':'');}
   return '<div class="fr"><span class="ic '+k[0]+'">'+esc(k[1])+'</span><span class="tt">'+esc(f.title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="ac">'+ac+'</span></div>';}
 function renderFiles(){
@@ -606,6 +607,7 @@ function renderFiles(){
   if(!rows.length)H+='<p class="empty">'+(q?'찾는 자료가 없습니다.':'아직 올린 자료가 없습니다. 본사가 올리면 여기에 나옵니다.')+'</p>';
   FCATS.forEach(function(c){var g=rows.filter(function(f){return f.cat===c[0];});if(!g.length)return;g.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')||(a.name||a.title).localeCompare(b.name||b.title);});
     H+='<section class="grp"><h2>'+esc(c[1])+'<small>'+g.length+'</small></h2><div class="list">'+g.map(frow).join('')+'</div></section>';});
+  if(OFF)H+='<p style="margin:10px 0"><a class="btn sm gold" href="bluewolf-jaryosil.zip" download="블루울프-자료실-전체.zip">⬇ 자료 전체 한 번에 받기 (zip)</a></p>';
   H+='<p class="note">「보기」= 새 창에서 열기 · 「받기」= 내 기기에 저장 (받기가 안 되면 「보기」로 연 뒤 저장)'+(upLoaded?'':' · 본사가 링크에서 바로 올린 자료는 claude.ai 에 로그인하면 보입니다')+'</p>';
   H+='<p class="foot">초안 표시가 없는 파일도 대표님 확인 전 자료일 수 있습니다 · '+esc(DATA.built)+' 판</p>';
   A.innerHTML=H;
@@ -664,7 +666,7 @@ document.addEventListener('click',function(ev){
 /* 공통 */
 document.addEventListener('click',function(ev){
   var g=ev.target.closest('[data-go]');if(g){ev.preventDefault();if(editing){toast('먼저 저장하거나 취소하세요');return;}location.hash=g.dataset.go;window.scrollTo(0,0);return;}
-  var a=ev.target.closest('a[href]');if(a&&a.classList.contains('fl'))return;if(a){var h0=a.getAttribute('href')||'';if(!/^https?:/.test(h0)&&/\.(pdf|png|jpe?g|webp|gif|html?|csv|xlsx|docx|zip)(#.*)?$/i.test(h0)){ev.preventDefault();var pth=h0.replace(/^(\.\.\/)+/,'').replace(/^franchise\//,'').replace(/^06-인테리어\//,'');openViewer(pth,a.textContent,pth.split('/').pop());return;}}if(a&&!a.closest('.band')&&!a.closest('[contenteditable]')){var href=a.getAttribute('href');if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';return;}ev.preventDefault();var base=(docs[location.hash.slice(1)]||{}).path||'';var c=[href.replace(/^franchise\//,''),base.split('/').slice(0,-1).concat(href.split('/')).join('/')];for(var i=0;i<c.length;i++){var parts=[];c[i].split('#')[0].split('/').forEach(function(s){if(s==='..')parts.pop();else if(s&&s!=='.')parts.push(s);});var id=hashId(parts.join('/'));if(docs[id]){location.hash=id;window.scrollTo(0,0);return;}}toast('이 묶음에 없는 파일입니다: '+href);}
+  var a=ev.target.closest('a[href]');if(a&&(a.classList.contains('fl')||a.hasAttribute('download')))return;if(a){var h0=a.getAttribute('href')||'';if(!/^https?:/.test(h0)&&/\.(pdf|png|jpe?g|webp|gif|html?|csv|xlsx|docx|zip)(#.*)?$/i.test(h0)){ev.preventDefault();var pth=h0.replace(/^(\.\.\/)+/,'').replace(/^franchise\//,'').replace(/^06-인테리어\//,'');openViewer(pth,a.textContent,pth.split('/').pop());return;}}if(a&&!a.closest('.band')&&!a.closest('[contenteditable]')){var href=a.getAttribute('href');if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener';return;}ev.preventDefault();var base=(docs[location.hash.slice(1)]||{}).path||'';var c=[href.replace(/^franchise\//,''),base.split('/').slice(0,-1).concat(href.split('/')).join('/')];for(var i=0;i<c.length;i++){var parts=[];c[i].split('#')[0].split('/').forEach(function(s){if(s==='..')parts.pop();else if(s&&s!=='.')parts.push(s);});var id=hashId(parts.join('/'));if(docs[id]){location.hash=id;window.scrollTo(0,0);return;}}toast('이 묶음에 없는 파일입니다: '+href);}
 });
 document.addEventListener('change',function(ev){var t=ev.target;if(t.dataset&&t.dataset.st){t.dataset.v=t.value;saveItem(+t.dataset.st,{status:t.value}).then(function(ok){if(ok)toast('#'+t.dataset.st+' 상태 저장');});}});
 var memoT={};
