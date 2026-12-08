@@ -308,7 +308,7 @@ function title(id){var d=docs[id];if(!d)return '';if(SHORT[d.path])return SHORT[
 
 /* ---- 저장소 (db) ---- */
 function setSync(t,cls){var s=document.getElementById('sync');s.innerHTML='<span class="tx">'+esc(t)+'</span>';s.title=t;s.className='sync'+(cls?' '+cls:'');}
-var loadTimer=setTimeout(function(){if(!loaded) setSync('연결 안 됨 · 보기만','warn');},10000);
+var loadTimer=setTimeout(function(){if(!loaded) setSync(/claudeusercontent\.com$/.test(location.hostname)?'연결 안 됨 · 보기만':'누구나 보기 · 받기','warn');},10000);
 (async function(){
   if(PUB){clearTimeout(loadTimer);loaded=true;document.getElementById('sync').style.display='none';return;}
   if(!window.claude||!window.claude.use){setSync('보기 전용','warn');return;}
