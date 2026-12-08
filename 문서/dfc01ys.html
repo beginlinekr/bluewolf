@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연령별 판 (유치 · 저학년 · 고학년)</title><style>body{font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111A30;background:#fff;line-height:1.65;font-size:15px;word-break:keep-all}h1{font-size:23px;border-bottom:3px solid #F2B93B;padding-bottom:6px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0 14px}.tl{overflow-x:auto}th,td{border:1px solid #D9DEE8;padding:5px 8px;text-align:left;vertical-align:top}th{background:#F3F6FC}blockquote{border-left:3px solid #D9DEE8;margin:8px 0;padding:2px 12px;color:#5A6480}code{background:#F3F6FC;padding:0 4px;border-radius:4px}.top{font-size:12.5px;color:#5A6480;border:1px solid #E4E8F0;border-radius:8px;padding:8px 12px;margin-bottom:12px}.ft{margin-top:30px;font-size:12px;color:#8A93AA}@media print{.top{display:none}body{margin:0}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><p class="top">블루울프 영어태권도 가맹 패키지 · 저장: 브라우저 메뉴 → 「다른 이름으로 저장」 또는 「인쇄 → PDF로 저장」</p><div id="d"></div><p class="ft">2026-12-08 판 · 대표님 확인 전 초안이 섞여 있을 수 있음 · 금액은 본사 판에서 확인</p><script type="application/json" id="src">"# 연령별 판 (유치 · 저학년 · 고학년)\n## 게임 설정 (5분과 따로, 앱에 있는 설정만)\n| 게임 | 유치 | 저학년 | 고학년 |\n|---|---|---|---|\n| 커맨드 러시 | 느리게 5초 · 글자 보이기 · 10개 | 보통 3.5초 · 10–20개 | 빠르게 2.5초 · 숨기기 · 러시 켜기 · 30개 |\n| 동작 기억 | 처음 2개 · 3초 · 보이기 | 처음 3개 · 2.2초 | 처음 4개 · 1.6초 · 비우기 |\n| 골든벨 | 10초 · 우리말 → 영어 (입문) · 5문제 | 7초 · 섞어서 · 10문제 | 5초 · 듣기만 · 15문제 + 골든벨 |\n| 미션 탐험 | 입문 (그림) · 5초 · 4–8개 | 기본 · 5초 · 8–12개 | 기본 · 좁은 곳 3초 · 12–20개 |\n- 걸어서 (뛰지 않기). 탈락 없이 「Again! → 다시!」.\n\n## 고학년 (의견)\n- 14과 뒤: 「Line up · Attention · Bow」를 아이가.\n- 20과: 동생 반 5분 도우미, 「Try again, higher!」.\n- 겨울방학에 그만두기 쉬움 → 12월 공개심사 또는 공개수업 (p.5)을 목표로.\n\n## 확인 필요\n1. 유치부 심사 주기 (짝수 달인지) · 심사 항목 → 가이드 부록 p.23.\n2. 유치 5분이 길면? → 1호점 4주 시험.\n3. 혼합반 (영어 · 가치는 같이): 가장 어린 아이 게임 설정 (의견).\n4. 고학년 도우미가 「일 시키기」로 안 보이게 보호자 안내 (③ · ④).\n5. 원어민 확인: 새 영어 없음.\n\n## 현장 기록\n| 날짜 | 반 | 결과 |\n|---|---|---|\n| | | |\n\n초안만 · 가짜 이름만.\n\n검사: 통과 (bw-manager 11/21). 12월 행사 「제안」 뺀 것 맞음 (PDF p.5 행사 칸에 제안 없음, 연결 칸만 제안). 반 편성 (제안, p.12) 표시 더함 → `00-본부/2026-11-21-품질검사-자주보는문서.md`\n"</script><script>(function(){function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function inl(s){s=esc(s);s=s.replace(/`([^`]+)`/g,'<code>$1</code>');s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');return s;}
+function cells(l){l=l.trim().replace(/\\\|/g,'\u0001');if(l[0]==='|')l=l.slice(1);if(l.slice(-1)==='|')l=l.slice(0,-1);return l.split('|').map(function(c){return c.replace(/\u0001/g,'|').trim();});}
+var LIST=/^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+function md(src){
+  var L=src.replace(/\r/g,'').split('\n'),h='',i=0;
+  function bs(l){return /^\s*$/.test(l)||/^#{1,6}\s/.test(l)||/^\s*>/.test(l)||/^\s*\|/.test(l)||LIST.test(l)||/^\s*```/.test(l)||/^\s*(---|\*\*\*)\s*$/.test(l);}
+  while(i<L.length){
+    var l=L[i],m;
+    if(/^\s*$/.test(l)){i++;continue;}
+    if(/^\s*```/.test(l)){var c=[];i++;while(i<L.length&&!/^\s*```/.test(L[i]))c.push(L[i++]);i++;h+='<pre><code>'+esc(c.join('\n'))+'</code></pre>';continue;}
+    if((m=l.match(/^(#{1,6})\s+(.*)$/))){var n=Math.min(m[1].length,4);h+='<h'+n+'>'+inl(m[2])+'</h'+n+'>';i++;continue;}
+    if(/^\s*(---|\*\*\*)\s*$/.test(l)){h+='<hr>';i++;continue;}
+    if(/^\s*>/.test(l)){var q=[];while(i<L.length&&/^\s*>/.test(L[i]))q.push(L[i++].replace(/^\s*>\s?/,''));h+='<blockquote>'+md(q.join('\n'))+'</blockquote>';continue;}
+    if(/^\s*\|/.test(l)){var rows=[];while(i<L.length&&/^\s*\|/.test(L[i]))rows.push(L[i++]);var t='<div class="tl"><table>',st=0;
+      if(rows.length>1&&/^\s*\|?\s*:?-{2,}/.test(rows[1])){t+='<thead><tr>'+cells(rows[0]).map(function(c){return '<th>'+inl(c)+'</th>';}).join('')+'</tr></thead>';st=2;}
+      t+='<tbody>';for(var r=st;r<rows.length;r++)t+='<tr>'+cells(rows[r]).map(function(c){return '<td>'+inl(c)+'</td>';}).join('')+'</tr>';h+=t+'</tbody></table></div>';continue;}
+    if(LIST.test(l)){var its=[];while(i<L.length){var x=L[i],mm=x.match(LIST);if(mm){its.push({ind:mm[1].replace(/\t/g,'  ').length,ord:/\d/.test(mm[2]),t:mm[3]});i++;}else if(/^\s+\S/.test(x)&&its.length){its[its.length-1].t+=' '+x.trim();i++;}else break;}
+      var stk=[],o='';its.forEach(function(it){var lv=0;for(var k=0;k<stk.length;k++)if(it.ind>stk[k].ind)lv=k+1;while(stk.length>lv){o+=stk.pop().ord?'</ol>':'</ul>';}if(stk.length===lv){stk.push({ind:it.ind,ord:it.ord});o+=it.ord?'<ol>':'<ul>';}o+='<li>'+inl(it.t)+'</li>';});
+      while(stk.length)o+=stk.pop().ord?'</ol>':'</ul>';h+=o;continue;}
+    var p=[];while(i<L.length){p.push(L[i++]);if(i<L.length&&bs(L[i]))break;}
+    h+='<p>'+p.map(inl).join('<br>')+'</p>';
+  }
+  return h;
+}
+document.getElementById("d").innerHTML=md(JSON.parse(document.getElementById("src").textContent));})();</script></body></html>

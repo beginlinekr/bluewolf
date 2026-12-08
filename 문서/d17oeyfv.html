@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>상담 → 체험 → 등록 — 가맹 쪽</title><style>body{font-family:"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#111A30;background:#fff;line-height:1.65;font-size:15px;word-break:keep-all}h1{font-size:23px;border-bottom:3px solid #F2B93B;padding-bottom:6px}h2{font-size:18px;margin-top:28px}h3{font-size:16px}table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0 14px}.tl{overflow-x:auto}th,td{border:1px solid #D9DEE8;padding:5px 8px;text-align:left;vertical-align:top}th{background:#F3F6FC}blockquote{border-left:3px solid #D9DEE8;margin:8px 0;padding:2px 12px;color:#5A6480}code{background:#F3F6FC;padding:0 4px;border-radius:4px}.top{font-size:12.5px;color:#5A6480;border:1px solid #E4E8F0;border-radius:8px;padding:8px 12px;margin-bottom:12px}.ft{margin-top:30px;font-size:12px;color:#8A93AA}@media print{.top{display:none}body{margin:0}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><p class="top">블루울프 영어태권도 가맹 패키지 · 저장: 브라우저 메뉴 → 「다른 이름으로 저장」 또는 「인쇄 → PDF로 저장」</p><div id="d"></div><p class="ft">2026-12-08 판 · 대표님 확인 전 초안이 섞여 있을 수 있음 · 금액은 본사 판에서 확인</p><script type="application/json" id="src">"# 상담 → 체험 → 등록 — 가맹 쪽\n## 1. 등록 — 태권에듀 앱\n1. 입관원서 링크 (보호자가 적음): 원생 명부 → ⋯ 더 보기 → 📝 입관원서\n2. 새 원서 확인 (관장만): 대시보드 「확인 필요」\n3. 등록 · 반 · 보호자 번호 · 사진 동의 따로 · 가입 경로: 원생 명부 → ＋ 원생 추가\n4. 본사 이벤트 쿠폰 → 「이벤트 쿠폰 번호」 칸 (첫 달 〔금액: 본사 판〕 · 본사 자동 보고)\n5. 앱 로그인 안내 (도장 코드 · 닉네임 · PIN 4자리) · 보호자 알림: 출결관리 → 보호자 연결\n6. 보호자가 말한 목표: 상담 메모\n- 친구초대로 온 아이: 초대한 친구 이름을 가입 경로에 (가이드 p.15).\n\n## 2. 기록 (본사 · 정보공개서용)\n- 매달 문의 · 체험 · 등록 · 3일 뒤 연락 수 → 아래 현장 기록 · `월간점검표-v4.md`.\n\n## 확인 필요\n- 상담 정보는 앱 (입관원서 · 상담 메모)에만 (의견). 받는 항목 · 동의 · 보관 기간 · 사진 동의 문구 〔가맹거래사 · 변호사 확인 필요〕.\n- 체험 비용 · 친구초대 행사 방식 → 가이드 부록 (미정). 가격표에 없음.\n\n## 현장 기록\n| 달 | 문의 · 체험 · 등록 · 3일 뒤 연락 | 고칠 말 |\n|---|---|---|\n| | | |\n\n초안만 · 개인정보 없음 (가짜 이름만).\n"</script><script>(function(){function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function inl(s){s=esc(s);s=s.replace(/`([^`]+)`/g,'<code>$1</code>');s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');return s;}
+function cells(l){l=l.trim().replace(/\\\|/g,'\u0001');if(l[0]==='|')l=l.slice(1);if(l.slice(-1)==='|')l=l.slice(0,-1);return l.split('|').map(function(c){return c.replace(/\u0001/g,'|').trim();});}
+var LIST=/^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+function md(src){
+  var L=src.replace(/\r/g,'').split('\n'),h='',i=0;
+  function bs(l){return /^\s*$/.test(l)||/^#{1,6}\s/.test(l)||/^\s*>/.test(l)||/^\s*\|/.test(l)||LIST.test(l)||/^\s*```/.test(l)||/^\s*(---|\*\*\*)\s*$/.test(l);}
+  while(i<L.length){
+    var l=L[i],m;
+    if(/^\s*$/.test(l)){i++;continue;}
+    if(/^\s*```/.test(l)){var c=[];i++;while(i<L.length&&!/^\s*```/.test(L[i]))c.push(L[i++]);i++;h+='<pre><code>'+esc(c.join('\n'))+'</code></pre>';continue;}
+    if((m=l.match(/^(#{1,6})\s+(.*)$/))){var n=Math.min(m[1].length,4);h+='<h'+n+'>'+inl(m[2])+'</h'+n+'>';i++;continue;}
+    if(/^\s*(---|\*\*\*)\s*$/.test(l)){h+='<hr>';i++;continue;}
+    if(/^\s*>/.test(l)){var q=[];while(i<L.length&&/^\s*>/.test(L[i]))q.push(L[i++].replace(/^\s*>\s?/,''));h+='<blockquote>'+md(q.join('\n'))+'</blockquote>';continue;}
+    if(/^\s*\|/.test(l)){var rows=[];while(i<L.length&&/^\s*\|/.test(L[i]))rows.push(L[i++]);var t='<div class="tl"><table>',st=0;
+      if(rows.length>1&&/^\s*\|?\s*:?-{2,}/.test(rows[1])){t+='<thead><tr>'+cells(rows[0]).map(function(c){return '<th>'+inl(c)+'</th>';}).join('')+'</tr></thead>';st=2;}
+      t+='<tbody>';for(var r=st;r<rows.length;r++)t+='<tr>'+cells(rows[r]).map(function(c){return '<td>'+inl(c)+'</td>';}).join('')+'</tr>';h+=t+'</tbody></table></div>';continue;}
+    if(LIST.test(l)){var its=[];while(i<L.length){var x=L[i],mm=x.match(LIST);if(mm){its.push({ind:mm[1].replace(/\t/g,'  ').length,ord:/\d/.test(mm[2]),t:mm[3]});i++;}else if(/^\s+\S/.test(x)&&its.length){its[its.length-1].t+=' '+x.trim();i++;}else break;}
+      var stk=[],o='';its.forEach(function(it){var lv=0;for(var k=0;k<stk.length;k++)if(it.ind>stk[k].ind)lv=k+1;while(stk.length>lv){o+=stk.pop().ord?'</ol>':'</ul>';}if(stk.length===lv){stk.push({ind:it.ind,ord:it.ord});o+=it.ord?'<ol>':'<ul>';}o+='<li>'+inl(it.t)+'</li>';});
+      while(stk.length)o+=stk.pop().ord?'</ol>':'</ul>';h+=o;continue;}
+    var p=[];while(i<L.length){p.push(L[i++]);if(i<L.length&&bs(L[i]))break;}
+    h+='<p>'+p.map(inl).join('<br>')+'</p>';
+  }
+  return h;
+}
+document.getElementById("d").innerHTML=md(JSON.parse(document.getElementById("src").textContent));})();</script></body></html>
